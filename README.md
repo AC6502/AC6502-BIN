@@ -11,7 +11,7 @@ Binaries for this system are loaded into RAM at `$0800` and entered directly —
 
 That makes this the template to reach for when BASIC is in the way rather than in the picture: a program that takes the machine over, a routine you call with `SYS` (or from the Monitor on BIOS 1.x), or anything you want to paste in over serial through Wozmon.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to an [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-ac6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
 
 When the binary works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a

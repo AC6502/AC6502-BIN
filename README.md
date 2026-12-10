@@ -11,7 +11,7 @@ Binaries for this system are loaded into RAM at `$0800` and entered directly —
 
 That makes this the template to reach for when BASIC is in the way rather than in the picture: a program that takes the machine over, a routine you call with `SYS` (or from the Monitor on BIOS 1.x), or anything you want to paste in over serial through Wozmon.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the AC6502-PICOVDP](#building-for-the-6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
 
 When the binary works, [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
@@ -113,7 +113,7 @@ jsr SidPlayNote
 @NoSound:
 ```
 
-## Building for the 6502-PICOVDP
+## Building for the AC6502-PICOVDP
 
 `make VDP=1` builds `Binary-VDP.bin` with `6502-VDP.inc` instead of `6502.inc`. `Binary.asm` picks the include with the `VDP` symbol, which the Makefile passes to ca65:
 
@@ -125,7 +125,7 @@ jsr SidPlayNote
 .endif
 ```
 
-Start from `6502-VDP.inc` when the binary needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A binary built that way needs an ACE converted to a 6502-PICOVDP, running BIOS 2.0 or later, and **does not run on a TMS9918A**. Its build checks `KernalVersion` at `Start` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND A 6502-PICOVDP` and returns.
+Start from `6502-VDP.inc` when the binary needs anything BIOS 2.x adds: the PICOVDP's modes, layers, palette and sprites (`VC_*` register names), or the Kernal's VDP entries. A binary built that way needs an ACE converted to an AC6502-PICOVDP, running BIOS 2.0 or later, and **does not run on a TMS9918A**. Its build checks `KernalVersion` at `Start` and, on BIOS 1.x, prints `NEEDS BIOS 2 AND AN AC6502-PICOVDP` and returns.
 
 A binary built with `6502.inc` that only calls the jump table needs no VDP build: it runs on 2.x as it is, launched with `SYS` or Wozmon.
 
@@ -169,7 +169,7 @@ Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) a
 | Command | Description |
 |---------|-------------|
 | `make` | Build all targets (`.bin`, `.woz`, and CF image) |
-| `make VDP=1` | Build all targets for the 6502-PICOVDP / BIOS 2.x (`Binary-VDP.*`) |
+| `make VDP=1` | Build all targets for the AC6502-PICOVDP / BIOS 2.x (`Binary-VDP.*`) |
 | `make build` | Assemble only (`Binary.bin`) |
 | `make view` | Display hexdump of the built binary |
 | `make woz` | Create Wozmon-compatible file (`Binary.woz`) |
@@ -236,7 +236,7 @@ This is the reason to pick this template over [AC6502-PRG](https://github.com/AC
 |------|---------|
 | `Binary.asm` | Main source — entry point at `$0800`, example code |
 | `6502.inc` | System include file for BIOS 1.x and the TMS9918A — Kernal jump table, hardware registers, constants |
-| `6502-VDP.inc` | System include file for BIOS 2.x and the 6502-PICOVDP (identical to AC6502-ASM's) |
+| `6502-VDP.inc` | System include file for BIOS 2.x and the AC6502-PICOVDP (identical to AC6502-ASM's) |
 | `6502.cfg` | Linker configuration — memory layout for RAM binaries |
 | `Makefile` | Build system |
 
@@ -252,7 +252,7 @@ This is the reason to pick this template over [AC6502-PRG](https://github.com/AC
 
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
-- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
+- [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
 - [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a binary without hardware (`make run`)
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for programs launched from BASIC with `RUN`
 - [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — the same idea for cartridge ROMs and banked Flash Carts

@@ -1,7 +1,7 @@
 6502-BIN
 ========
 
-A 6502 assembly language raw binary template for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems.
+A 6502 assembly language raw binary template for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
 
@@ -11,13 +11,13 @@ Binaries for this system are loaded into RAM at `$0800` and entered directly —
 
 That makes this the template to reach for when BASIC is in the way rather than in the picture: a program that takes the machine over, a routine you call with `SYS` (or from the Monitor on BIOS 1.x), or anything you want to paste in over serial through Wozmon.
 
-The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
+The template builds two ways from the same source: `make` for any ACE on BIOS 1.x with a TMS9918A, and `make VDP=1` for an ACE converted to a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) on BIOS 2.x. See [Building for the 6502-PICOVDP](#building-for-the-6502-picovdp). BIOS 2.x has no Monitor: the Monitor routes below are 1.x only.
 
-When the binary works, [6502-ASM](https://github.com/acwright/6502-ASM) is
+When the binary works, [6502-ASM](https://github.com/AC6502/AC6502-ASM) is
 where a small one goes: demos, samples, scratchpads and tests, each in a
 directory of its own, and the KIM programs there are raw binaries of this shape.
-[6502-BAS](https://github.com/acwright/6502-BAS) and
-[6502-C](https://github.com/acwright/6502-C) are the same collection for BASIC
+[6502-BAS](https://github.com/AC6502/AC6502-BAS) and
+[6502-C](https://github.com/AC6502/AC6502-C) are the same collection for BASIC
 and C. Anything bigger than a directory gets a repository of its own instead.
 
 ### How It Works
@@ -29,7 +29,7 @@ and C. Anything bigger than a directory gets a repository of its own instead.
 
 ### `.bin` vs `.prg`
 
-| | `.bin` (this template) | [`.prg`](https://github.com/acwright/6502-PRG) |
+| | `.bin` (this template) | [`.prg`](https://github.com/AC6502/AC6502-PRG) |
 |---|---|---|
 | First bytes | Your code | 12-byte tokenized `10 SYS 2060` stub |
 | Entry point | `$0800` | `$080C` |
@@ -158,7 +158,7 @@ Converts the binary to a format loadable via the Wozmon serial monitor. See the 
 npm install -g cffs-image-tool
 ```
 
-Creates CompactFlash disk images with the binary file. See the [cffs project](https://github.com/acwright/cffs).
+Creates CompactFlash disk images with the binary file. See the [cffs project](https://github.com/AC6502/AC6502-CFFS).
 
 #### 6502 CLI (optional — for `make run`)
 
@@ -228,7 +228,7 @@ J 0800
 
 Wozmon writes bytes one at a time with no notion of a length, which is fatal for a `.prg`: BASIC never learns how long the image is, `VARTAB` lands on top of the machine code, and the first variable assignment destroys it. A `.bin` never asks BASIC for anything, so that whole problem disappears. Paste it in, jump to `$0800`, done.
 
-This is the reason to pick this template over [6502-PRG](https://github.com/acwright/6502-PRG) when you are working over a serial line.
+This is the reason to pick this template over [6502-PRG](https://github.com/AC6502/AC6502-PRG) when you are working over a serial line.
 
 ## Template Structure
 
@@ -250,16 +250,16 @@ This is the reason to pick this template over [6502-PRG](https://github.com/acwr
 
 ## Related
 
-- [6502-ACE](https://github.com/acwright/6502-ACE) — the hardware, and the index of the whole family
-- [6502-BIOS](https://github.com/acwright/6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
-- [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP) — the video card `6502-VDP.inc` is for
+- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
+- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a binary without hardware (`make run`)
-- [6502-PRG](https://github.com/acwright/6502-PRG) — the same idea for programs launched from BASIC with `RUN`
-- [6502-CRT](https://github.com/acwright/6502-CRT) — the same idea for cartridge ROMs and banked Flash Carts
-- [6502-ASM](https://github.com/acwright/6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
-- [6502-BAS](https://github.com/acwright/6502-BAS) / [6502-C](https://github.com/acwright/6502-C) — the same collection for BASIC listings and for C
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for programs launched from BASIC with `RUN`
+- [6502-CRT](https://github.com/AC6502/AC6502-CRT) — the same idea for cartridge ROMs and banked Flash Carts
+- [6502-ASM](https://github.com/AC6502/AC6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
+- [6502-BAS](https://github.com/AC6502/AC6502-BAS) / [6502-C](https://github.com/AC6502/AC6502-C) — the same collection for BASIC listings and for C
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
-- [cffs](https://github.com/acwright/cffs) / [bin2woz](https://github.com/acwright/bin2woz) — the tools behind `make cf` and `make woz`
+- [cffs](https://github.com/AC6502/AC6502-CFFS) / [bin2woz](https://github.com/acwright/bin2woz) — the tools behind `make cf` and `make woz`
 
 ## License
 

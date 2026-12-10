@@ -3,7 +3,7 @@ AC6502-BIN
 
 A 6502 assembly language raw binary template for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems.
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
+> 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
 
 ## Overview
 
@@ -162,7 +162,7 @@ Creates CompactFlash disk images with the binary file. See the [cffs project](ht
 
 #### 6502 CLI (optional — for `make run`)
 
-Installed via the [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) app's Settings → Command Line → Install.
+Installed via the [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) app's Settings → Command Line → Install.
 
 ### Build Commands
 
@@ -253,12 +253,12 @@ This is the reason to pick this template over [AC6502-PRG](https://github.com/AC
 - [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) — the firmware behind the Kernal jump table: `6502.inc` is its 1.6 API, `6502-VDP.inc` its 2.x API
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card `6502-VDP.inc` is for
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — run a binary without hardware (`make run`)
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — run a binary without hardware (`make run`)
 - [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) — the same idea for programs launched from BASIC with `RUN`
 - [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — the same idea for cartridge ROMs and banked Flash Carts
 - [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) — where small assembly programs live: demos, samples and tests, with worked examples of this template
 - [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) / [AC6502-C](https://github.com/AC6502/AC6502-C) — the same collection for BASIC listings and for C
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the cross-development and assembly guides, and the printable reference cards
 - [cffs](https://github.com/AC6502/AC6502-CFFS) / [bin2woz](https://github.com/acwright/bin2woz) — the tools behind `make cf` and `make woz`
 
 ## License

@@ -86,7 +86,7 @@ The font is in the card on 2.x: a binary that overwrote the pattern table or cha
 
 A small program, a demo or a test belongs in [AC6502-ASM](https://github.com/AC6502/AC6502-ASM), in a directory of
 its own; the KIM programs there are raw binaries of this shape. A game or an application gets a repository of its
-own; add it to [the software list](https://docs.ac6502.org/software/) in the docs.
+own; add it to [the software list](https://docs.ac6502.org/software) in the docs.
 
 ## Related
 
@@ -96,8 +96,7 @@ own; add it to [the software list](https://docs.ac6502.org/software/) in the doc
 - [AC6502-C](https://github.com/AC6502/AC6502-C) — programs in C, built with cc65
 - [cffs](https://github.com/AC6502/AC6502-CFFS) / [bin2woz](https://github.com/acwright/bin2woz) — the tools behind `make cf` and `make woz`
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

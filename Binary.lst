@@ -15,7 +15,7 @@ Current file: Binary.asm
 000000r 2               ; =============================================================================
 000000r 2               ;
 000000r 2               ;   CPU:       WDC 65C02S
-000000r 2               ;   BIOS:      v1.8
+000000r 2               ;   BIOS:      v1.9
 000000r 2               ;   Assembler: ca65 (cc65 toolchain) — uses := for absolute symbols
 000000r 2               ;
 000000r 2               ;   Include this file in external projects to access Kernal routines,
@@ -178,7 +178,8 @@ Current file: Binary.asm
 000000r 2               XFER_IO_SAVE        := $0319             ; 1 byte  — Saved IO_MODE during XModem transfer (internal use)
 000000r 2               
 000000r 2               ; RTC scratch (used by RtcWriteDate to pass century):
-000000r 2               RTC_BUF_CENT        := $030B             ; Century value for RtcReadDate / RtcWriteDate
+000000r 2               RTC_BUF_CENT        := $030B             ; Century value for RtcReadDate / RtcWriteDate, 0-39: the clock
+000000r 2                                                        ;   keeps no more than that
 000000r 2               
 000000r 2               ; Cartridge / boot redirect vector:
 000000r 2               BOOT_VECTOR         := $035B             ; 2 bytes — Boot redirect address (0=normal boot)
@@ -374,7 +375,8 @@ Current file: Binary.asm
 000000r 2               ;   may be absent.  (BASIC's JOY() does this and reports $FF.)
 000000r 2               ;
 000000r 2               ;   Both routines release both encoders (KBDisable), read the port, then
-000000r 2               ;   re-enable them (KBEnable).  The interrupt state is left alone.
+000000r 2               ;   re-enable them (KBEnable).  The processor's interrupt flag is left
+000000r 2               ;   alone; the keyboard's two VIA interrupts are off in between (v1.9).
 000000r 2               ;
 000000r 2               ;   Read a stick at most once a frame (after VSYNC or a timer tick), never
 000000r 2               ;   back to back.  Each call takes both ports away from the keyboard
@@ -386,9 +388,9 @@ Current file: Binary.asm
 000000r 2               ;
 000000r 2               ;   A program that uses the sticks and not the keyboard can call KBDisable
 000000r 2               ;   once and then read GPIO_PORTB (joystick 1) and GPIO_PORTA (joystick 2)
-000000r 2               ;   directly, with no wait per read.  A program that uses both gets a key
-000000r 2               ;   typed while a stick is held when the stick lets go, if a stick holds a
-000000r 2               ;   line the key's code needs.
+000000r 2               ;   directly, with no wait per read; no key arrives until it calls KBEnable.
+000000r 2               ;   A program that uses both gets a key typed while a stick is held when the
+000000r 2               ;   stick lets go, if a stick holds a line the key's code needs.
 000000r 2               
 000000r 2               ReadJoystick1       := $A048             ; Read joystick 1 (VIA Port B)
 000000r 2                                                        ;   Out: A = bitmask (active low, see above)
@@ -465,7 +467,8 @@ Current file: Binary.asm
 000000r 2                                                        ;   Modifies: A, X, Y
 000000r 2               
 000000r 2               ; --- Timing ---
-000000r 2               SysDelay            := $A075             ; Delay for specified centiseconds (10 ms units)
+000000r 2               SysDelay            := $A075             ; Delay for specified centiseconds (10 ms units), timed for a
+000000r 2                                                        ;   1 MHz clock: at 2 MHz it is half as long
 000000r 2                                                        ;   In: A = low byte, X = high byte (16-bit count)
 000000r 2                                                        ;   Uses VIA T1 if available, else software loop
 000000r 2                                                        ;   Modifies: A, X, Y (X/Y clobbered only in software-fallback path)
@@ -537,8 +540,11 @@ Current file: Binary.asm
 000000r 2               KBDisable           := $A099             ; Release both encoders and wait for them to let go
 000000r 2                                                        ;   Busy-waits ~200 us so the ports settle before reading
 000000r 2                                                        ;   Safe to call while the caller owns the VIA timers
+000000r 2                                                        ;   Turns the keyboard's VIA interrupts (CA1, CB1) off until
+000000r 2                                                        ;   KBEnable, so a machine with no encoder gets no false
+000000r 2                                                        ;   keys (v1.9); $039D remembers which were on
 000000r 2                                                        ;   Modifies: Flags, A
-000000r 2               KBEnable            := $A09C             ; Re-enable both keyboard encoders
+000000r 2               KBEnable            := $A09C             ; Re-enable both keyboard encoders, and their interrupts
 000000r 2                                                        ;   Modifies: Flags, A
 000000r 2               
 000000r 2               ; --- NVRAM Save Slots (DS1511Y) (v1.6) ---
@@ -947,7 +953,7 @@ Current file: Binary.asm
 000000r 2               
 000000r 2               ; --- BIOS Version ---
 000000r 2               BIOS_VERSION_MAJOR  = 1
-000000r 2               BIOS_VERSION_MINOR  = 8
+000000r 2               BIOS_VERSION_MINOR  = 9
 000000r 2               
 000000r 2               ; --- NVRAM Save Slots (v1.6) ---
 000000r 2               NV_SLOTS            = 16                 ; Save slots in RTC NVRAM
